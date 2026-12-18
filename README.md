@@ -49,3 +49,24 @@ Currently implemented: **Authentication API only** (`signin=true` / `signin=fals
 
 - API guide: [docs/API_GUIDE.md](docs/API_GUIDE.md)
 - Postman collection: [docs/ridematez.postman_collection.json](docs/ridematez.postman_collection.json)
+
+---
+
+## Deploy on Render (Docker)
+
+This repo includes a Render-ready [Dockerfile](Dockerfile) and [docker-entrypoint.sh](docker-entrypoint.sh).
+
+1. In Render, create a **Web Service** connected to your GitHub repo and choose **Docker** as the runtime (Render auto-detects `Dockerfile`).
+2. Set these **Environment Variables** in Render:
+   - `APP_NAME=Ridematez`
+   - `APP_ENV=local` *(temporarily while testing with `debug_otp`)*
+   - `APP_DEBUG=false`
+   - `APP_KEY=` *(generate with `php artisan key:generate --show`)*
+   - `APP_URL=https://ridematez-api.onrender.com`
+   - `CACHE_STORE=file`
+   - `SESSION_DRIVER=file`
+   - `OTP_DRIVER=log`
+   - `OTP_EXPOSE_IN_RESPONSE=true` *(set `false` once you connect real SMS)*
+   - Database variables (`DB_CONNECTION=mysql` with external MySQL host/port/db/user/password, **or** `DB_CONNECTION=pgsql` with Render PostgreSQL, **or** `DB_CONNECTION=sqlite` + `DB_DATABASE=/var/www/html/storage/database.sqlite` for temporary testing).
+3. Migrations run automatically on startup. Once Render shows **Live**, test:
+   `https://ridematez-api.onrender.com/api/v1/health`

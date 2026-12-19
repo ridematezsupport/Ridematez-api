@@ -1,6 +1,6 @@
 # Ridematez Auth API Guide
 
-Base URL (local): `http://127.0.0.1:8000/api/v1`
+Base URL (live): `https://ridematez-api.onrender.com/api/v1` *(local: `http://127.0.0.1:8000/api/v1`)*
 
 Send these headers on every request:
 ```http
@@ -52,6 +52,7 @@ Response (`200 OK`):
   "data": {
     "signin": true,
     "expires_in_seconds": 300,
+    "resend_after_seconds": 60,
     "debug_otp": "482910"
   }
 }
@@ -79,6 +80,7 @@ Response (`200 OK`):
   "data": {
     "signin": false,
     "expires_in_seconds": 300,
+    "resend_after_seconds": 60,
     "debug_otp": "739204"
   }
 }

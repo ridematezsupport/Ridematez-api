@@ -30,6 +30,7 @@ class OtpService
 
         $result = [
             'expires_in_seconds' => $ttlMinutes * 60,
+            'resend_after_seconds' => (int) config('otp.resend_after_seconds', 60),
         ];
 
         if (config('otp.expose_in_response') && ! app()->isProduction()) {

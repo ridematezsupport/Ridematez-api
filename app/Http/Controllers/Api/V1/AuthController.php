@@ -71,12 +71,14 @@ class AuthController extends Controller
             return ApiResponse::error($verification['error'], 422);
         }
 
-        $token = $user->createToken('ridematez-mobile')->plainTextToken;
+        $expiresAt = now()->addMinutes((int) config('sanctum.expiration', 10080));
+        $token = $user->createToken('ridematez-mobile', ['*'], $expiresAt)->plainTextToken;
 
         return ApiResponse::success(
             [
                 'token' => $token,
                 'token_type' => 'Bearer',
+                'expires_at' => $expiresAt->toIso8601String(),
                 'is_new_user' => $wasUnverified,
                 'user' => (new UserResource($user->fresh()))->resolve(),
             ],

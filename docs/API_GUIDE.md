@@ -111,6 +111,7 @@ Response (`200 OK`):
   "data": {
     "token": "1|abc123...",
     "token_type": "Bearer",
+    "expires_at": "2027-01-01T06:05:38+00:00",
     "is_new_user": true,
     "user": {
       "id": "4829103847",

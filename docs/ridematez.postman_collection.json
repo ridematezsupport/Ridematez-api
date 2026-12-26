@@ -116,6 +116,22 @@
         ],
         "url": "{{base_url}}/auth/logout"
       }
+    },
+    {
+      "name": "Get All States",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/locations/states"
+      }
+    },
+    {
+      "name": "Get Locations by State (Gujarat)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/locations?state=Gujarat"
+      }
     }
   ]
 }

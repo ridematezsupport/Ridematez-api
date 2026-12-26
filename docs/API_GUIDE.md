@@ -149,6 +149,59 @@ Response (`200 OK`):
 
 ---
 
+## 5. India Locations (Offline-First Sync)
+
+### List All States / UTs
+`GET /api/v1/locations/states`
+
+Response (`200 OK`):
+```json
+{
+  "success": true,
+  "message": "States fetched successfully.",
+  "data": {
+    "version": 1,
+    "total_states": 36,
+    "total_locations": 314805,
+    "states": [
+      { "state_name": "Gujarat", "count": 3829 }
+    ]
+  }
+}
+```
+
+### Fetch All Locations for One State
+`GET /api/v1/locations?state=Gujarat`
+
+- Case-insensitive (`gujarat` or `Gujarat` both work).
+- Optional filter: `&type=city` or `&type=city,town`.
+
+Response (`200 OK`):
+```json
+{
+  "success": true,
+  "message": "Locations fetched successfully.",
+  "data": {
+    "version": 1,
+    "state_name": "Gujarat",
+    "total": 3829,
+    "locations": [
+      {
+        "id": 2149,
+        "name": "Unjha",
+        "state_name": "Gujarat",
+        "district_name": "Mahesana",
+        "location_type": "town",
+        "latitude": 23.8042717,
+        "longitude": 72.3912763
+      }
+    ]
+  }
+}
+```
+
+---
+
 ## Error Responses
 
 | Status | Meaning |
